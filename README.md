@@ -1,6 +1,8 @@
-# Ntern AI Search
+# Lucene Scalable DocSearch Index Engine
 
-Phase 1 builds a traditional Apache Lucene search service over documents. It indexes a local folder first so the core inverted-index pipeline is easy to test before adding S3, queues, NLP, embeddings, and RAG.
+A scalable Apache Lucene-based document search engine with multithreaded batch indexing, streaming updates, sharded indexes, persistent metadata, and checkpointed processing.
+
+This project builds the traditional Lucene search foundation first. A separate project will later add NLP, ML, RAG, and knowledge graph capabilities.
 
 ## Phase 1 Features
 
@@ -58,10 +60,10 @@ curl 'http://localhost:8080/api/search?q=contract%20renewal&limit=10'
 
 ## Run
 
-This machine currently has Java 17, but no Maven or Gradle binary. After installing Gradle:
+Run with the included Gradle wrapper:
 
 ```bash
-gradle bootRun
+./gradlew bootRun
 ```
 
 The service stores the Lucene index at `./data/lucene-index` by default.
