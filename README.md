@@ -266,3 +266,37 @@ The next repository should build on this foundation and add:
 10. Citation grounded question answering
 
 That future system should remain separate so the traditional Lucene design remains clear, testable, and academically defensible.
+
+## 11. GPU Acceleration Roadmap
+
+The Lucene indexing and BM25 retrieval layer is primarily CPU and disk I/O bound. Adding GPU execution directly to the inverted index path would not improve the core Lucene algorithm in a meaningful way. GPU acceleration is most useful in the AI extension layer, where the workload contains dense matrix operations and model inference.
+
+The recommended GPU enhanced architecture is:
+
+```text
+Document Store
+        |
+        v
+Traditional Lucene Indexing
+        |
+        v
+GPU Accelerated Enrichment Workers
+        |
+        v
+OCR, embeddings, reranking, classification
+        |
+        v
+Hybrid Retrieval and RAG
+```
+
+GPU suitable components:
+
+| Component | Why GPU Helps |
+| :-- | :-- |
+| OCR for scanned PDFs | Parallel image processing and model based text recognition |
+| Embedding generation | Transformer inference is matrix heavy |
+| Cross encoder reranking | Query document pair scoring benefits from batched inference |
+| Document classification | Model inference can be batched across many chunks |
+| PII and entity extraction | Transformer based token classification can run faster in batches |
+
+For this repository, GPU support is intentionally represented as an architectural extension rather than a hard dependency. This keeps the traditional search engine portable while making the next NLP, ML, RAG, and knowledge graph project GPU ready.

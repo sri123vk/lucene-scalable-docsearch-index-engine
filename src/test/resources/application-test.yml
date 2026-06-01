@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:searchapi-test;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+
+search:
+  index-path: ${java.io.tmpdir}/searchapi-test/lucene-index
+  shard-count: 4
+  extraction-temp-path: ${java.io.tmpdir}/searchapi-test/extracted-text-temp
+  query:
+    max-parallel-shard-searches: 4
+  batch:
+    threads: 2
+    commit-every-documents: 2
+    max-concurrent-jobs: 1
+    default-partitions: 4
+  streaming:
+    workers: 1
+    queue-capacity: 100
+    commit-every-events: 5
+    commit-interval-seconds: 2

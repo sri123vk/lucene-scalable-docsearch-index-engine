@@ -345,3 +345,17 @@ Phase 3:
 5. Show batch commit and queue status.
 6. Add chunking and NLP enrichment.
 7. Add embeddings and RAG answers with citations.
+
+## GPU Acceleration Boundary
+
+The traditional Lucene layer should remain CPU based. Lucene indexing, BM25 scoring, segment management, and metadata checkpointing are dominated by text analysis, disk I/O, and index data structures rather than dense tensor computation.
+
+GPU acceleration belongs in the future AI enrichment layer:
+
+```text
+extracted text -> chunks -> GPU embedding workers -> vector index
+extracted pages -> GPU OCR workers -> searchable text
+top BM25 hits -> GPU reranker -> final top K evidence
+```
+
+This separation keeps the first system defensible as a search infrastructure project and gives the next repository a clear GPU story for transformer inference, OCR, classification, and reranking.
