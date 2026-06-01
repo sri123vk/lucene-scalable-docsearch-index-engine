@@ -3,7 +3,11 @@ package com.ntern.search.search;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
+import com.ntern.search.config.SearchProperties;
 import com.ntern.search.indexing.LuceneShard;
 import com.ntern.search.indexing.ShardedLuceneIndex;
 import com.ntern.search.model.SearchHitDto;
@@ -15,6 +19,7 @@ import org.apache.lucene.search.IndexSearcher;
 import org.apache.lucene.search.Query;
 import org.apache.lucene.search.ScoreDoc;
 import org.apache.lucene.search.TopDocs;
+import jakarta.annotation.PreDestroy;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -22,10 +27,13 @@ public class LuceneSearchService {
 
     private final ShardedLuceneIndex shardedIndex;
     private final Analyzer analyzer;
+    private final ExecutorService shardSearchExecutor;
 
-    public LuceneSearchService(ShardedLuceneIndex shardedIndex, Analyzer analyzer) {
+    public LuceneSearchService(ShardedLuceneIndex shardedIndex, Analyzer analyzer, SearchProperties properties) {
         this.shardedIndex = shardedIndex;
         this.analyzer = analyzer;
+        int threads = Math.max(1, properties.getQuery().getMaxParallelShardSearches());
+        this.shardSearchExecutor = Executors.newFixedThreadPool(threads);
     }
 
     public SearchResponseDto search(String queryText, int limit) {
@@ -38,8 +46,13 @@ public class LuceneSearchService {
             List<SearchHitDto> hits = new ArrayList<>();
             int totalHits = 0;
 
+            List<Future<ShardSearchResult>> futures = new ArrayList<>();
             for (LuceneShard shard : shardedIndex.shards()) {
-                ShardSearchResult shardResult = searchShard(shard, query, boundedLimit);
+                futures.add(shardSearchExecutor.submit(() -> searchShard(shard, query, boundedLimit)));
+            }
+
+            for (Future<ShardSearchResult> future : futures) {
+                ShardSearchResult shardResult = future.get();
                 totalHits += shardResult.totalHits();
                 hits.addAll(shardResult.hits());
             }
@@ -53,6 +66,11 @@ public class LuceneSearchService {
         } catch (Exception e) {
             throw new SearchException("Failed searching for query: " + queryText, e);
         }
+    }
+
+    @PreDestroy
+    public void stop() {
+        shardSearchExecutor.shutdownNow();
     }
 
     private ShardSearchResult searchShard(LuceneShard shard, Query query, int limit) {

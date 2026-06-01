@@ -47,6 +47,16 @@ public class ShardedLuceneIndex {
         }
     }
 
+    public void commitDirty() {
+        for (LuceneShard shard : shards) {
+            try {
+                shard.commitAndRefreshIfDirty();
+            } catch (IOException e) {
+                throw new IndexingException("Failed committing dirty shard " + shard.shardId(), e);
+            }
+        }
+    }
+
     @PreDestroy
     public void close() {
         for (LuceneShard shard : shards) {

@@ -82,7 +82,9 @@ public class DocumentIndexService {
 
     public void deleteDocument(String docId, boolean commitAfter) {
         try {
-            shardedIndex.route(docId).writer().deleteDocuments(new Term("doc_id", docId));
+            LuceneShard shard = shardedIndex.route(docId);
+            shard.writer().deleteDocuments(new Term("doc_id", docId));
+            shard.markDirty();
             if (commitAfter) {
                 commit();
             }
@@ -139,8 +141,9 @@ public class DocumentIndexService {
 
     private void indexSourceDocument(SourceDocument source) throws IOException {
         try (Reader bodyReader = Files.newBufferedReader(source.extractedTextPath(), StandardCharsets.UTF_8)) {
-            shardedIndex.route(source.id()).writer()
-                    .updateDocument(new Term("doc_id", source.id()), mapper.toLuceneDocument(source, bodyReader));
+            LuceneShard shard = shardedIndex.route(source.id());
+            shard.writer().updateDocument(new Term("doc_id", source.id()), mapper.toLuceneDocument(source, bodyReader));
+            shard.markDirty();
         }
     }
 
@@ -159,7 +162,7 @@ public class DocumentIndexService {
     }
 
     private void commit() {
-        shardedIndex.commitAll();
+        shardedIndex.commitDirty();
     }
 
     private void recordSeen(SourceDocument source) {

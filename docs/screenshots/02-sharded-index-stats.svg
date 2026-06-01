@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <rect width="1280" height="640" fill="#07111f"/>
+  <rect x="40" y="40" width="1200" height="560" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="72" y="88" fill="#93c5fd" font-family="Menlo, Consolas, monospace" font-size="24">Physical Lucene shard statistics</text>
+  <text x="72" y="132" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="18">GET /api/stats/index</text>
+  <text x="72" y="182" fill="#22c55e" font-family="Menlo, Consolas, monospace" font-size="18">{</text>
+  <text x="96" y="214" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="18">"maxDoc": 5,</text>
+  <text x="96" y="246" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="18">"liveDocs": 5,</text>
+  <text x="96" y="278" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="18">"deletedDocs": 0,</text>
+  <text x="96" y="310" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="18">"leafSegments": 3,</text>
+  <text x="96" y="342" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="18">"shardCount": 8,</text>
+  <text x="96" y="374" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="18">"shards": [</text>
+  <text x="120" y="406" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="18">{"shardId": 0, "liveDocs": 1, "leafSegments": 1},</text>
+  <text x="120" y="438" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="18">{"shardId": 4, "liveDocs": 1, "leafSegments": 1},</text>
+  <text x="120" y="470" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="18">{"shardId": 5, "liveDocs": 3, "leafSegments": 1}</text>
+  <text x="96" y="502" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="18">]</text>
+  <text x="72" y="534" fill="#22c55e" font-family="Menlo, Consolas, monospace" font-size="18">}</text>
+</svg>

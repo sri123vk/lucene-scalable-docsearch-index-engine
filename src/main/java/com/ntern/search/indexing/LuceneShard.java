@@ -4,6 +4,7 @@ import java.io.Closeable;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import org.apache.lucene.analysis.Analyzer;
 import org.apache.lucene.index.IndexWriter;
@@ -19,6 +20,7 @@ public class LuceneShard implements Closeable {
     private final Directory directory;
     private final IndexWriter writer;
     private final SearcherManager searcherManager;
+    private final AtomicBoolean dirty = new AtomicBoolean();
 
     public LuceneShard(int shardId, Path path, Analyzer analyzer) throws IOException {
         this.shardId = shardId;
@@ -45,10 +47,21 @@ public class LuceneShard implements Closeable {
     public synchronized void commitAndRefresh() throws IOException {
         writer.commit();
         searcherManager.maybeRefreshBlocking();
+        dirty.set(false);
+    }
+
+    public synchronized void commitAndRefreshIfDirty() throws IOException {
+        if (dirty.get()) {
+            commitAndRefresh();
+        }
     }
 
     public void refreshIfNeeded() throws IOException {
         searcherManager.maybeRefresh();
+    }
+
+    public void markDirty() {
+        dirty.set(true);
     }
 
     @Override

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <rect width="1280" height="640" fill="#09111b"/>
+  <rect x="40" y="40" width="1200" height="560" rx="12" fill="#111827" stroke="#334155" stroke-width="2"/>
+  <text x="72" y="88" fill="#93c5fd" font-family="Menlo, Consolas, monospace" font-size="24">Persistent metadata and checkpoint store</text>
+  <text x="72" y="132" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="18">GET /api/metadata/summary</text>
+  <text x="72" y="182" fill="#22c55e" font-family="Menlo, Consolas, monospace" font-size="18">{</text>
+  <text x="96" y="214" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="18">"totalDocuments": 5,</text>
+  <text x="96" y="246" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="18">"indexedDocuments": 5,</text>
+  <text x="96" y="278" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="18">"failedDocuments": 0,</text>
+  <text x="96" y="310" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="18">"pendingDocuments": 0</text>
+  <text x="72" y="342" fill="#22c55e" font-family="Menlo, Consolas, monospace" font-size="18">}</text>
+  <text x="72" y="398" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="18">Recent document metadata includes:</text>
+  <text x="96" y="438" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="18">doc_id, source_uri, content_type, shard_id</text>
+  <text x="96" y="470" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="18">index_status, indexed_at, last_seen_at</text>
+  <text x="96" y="502" fill="#e5e7eb" font-family="Menlo, Consolas, monospace" font-size="18">failure_count, failure_reason</text>
+</svg>

@@ -8,6 +8,7 @@ public class SearchProperties {
     private String indexPath = "./data/lucene-index";
     private int shardCount = 8;
     private String extractionTempPath = "./data/extracted-text-temp";
+    private Query query = new Query();
     private Batch batch = new Batch();
     private Streaming streaming = new Streaming();
 
@@ -33,6 +34,14 @@ public class SearchProperties {
 
     public void setExtractionTempPath(String extractionTempPath) {
         this.extractionTempPath = extractionTempPath;
+    }
+
+    public Query getQuery() {
+        return query;
+    }
+
+    public void setQuery(Query query) {
+        this.query = query;
     }
 
     public Batch getBatch() {
@@ -87,6 +96,18 @@ public class SearchProperties {
 
         public void setDefaultPartitions(int defaultPartitions) {
             this.defaultPartitions = defaultPartitions;
+        }
+    }
+
+    public static class Query {
+        private int maxParallelShardSearches = 8;
+
+        public int getMaxParallelShardSearches() {
+            return maxParallelShardSearches;
+        }
+
+        public void setMaxParallelShardSearches(int maxParallelShardSearches) {
+            this.maxParallelShardSearches = maxParallelShardSearches;
         }
     }
 

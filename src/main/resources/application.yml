@@ -15,6 +15,8 @@ search:
   index-path: ./data/lucene-index
   shard-count: 8
   extraction-temp-path: ./data/extracted-text-temp
+  query:
+    max-parallel-shard-searches: 8
   batch:
     threads: 4
     commit-every-documents: 100
