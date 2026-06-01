@@ -159,7 +159,7 @@ python3 scripts/generate_compliance_docs.py
 ### 6.3 Run a Partitioned Backfill
 
 ```bash
-curl -X POST 'http://localhost:8080/api/index/local-partitioned?path=/Users/srimathiravisankar/ntern-ai-search/sample-docs/compliance&partitions=8'
+curl -X POST 'http://localhost:8080/api/index/local-partitioned?path=/Users/srimathiravisankar/searchapi/sample-docs/compliance&partitions=8'
 ```
 
 ### 6.4 Check Batch Jobs
@@ -190,7 +190,7 @@ curl 'http://localhost:8080/api/metadata/documents?limit=10'
 ### 6.8 Enqueue a Streaming Update
 
 ```bash
-curl -X POST 'http://localhost:8080/api/index/stream/local-file?path=/Users/srimathiravisankar/ntern-ai-search/sample-docs/compliance/ai-governance-model-risk-policy.txt'
+curl -X POST 'http://localhost:8080/api/index/stream/local-file?path=/Users/srimathiravisankar/searchapi/sample-docs/compliance/ai-governance-model-risk-policy.txt'
 ```
 
 ### 6.9 Check Streaming Queue Status
