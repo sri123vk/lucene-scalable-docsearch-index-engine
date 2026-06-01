@@ -1,0 +1,3 @@
+Security Policy
+
+All documents must be scanned for personally identifiable information before sharing. Access is limited by tenant, user role, and document classification.

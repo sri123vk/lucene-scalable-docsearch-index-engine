@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/metadata/search-metadata;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+
+search:
+  index-path: ./data/lucene-index
+  shard-count: 8
+  extraction-temp-path: ./data/extracted-text-temp
+  batch:
+    threads: 4
+    commit-every-documents: 100
+    max-concurrent-jobs: 2
+    default-partitions: 16
+  streaming:
+    workers: 2
+    queue-capacity: 1000
+    commit-every-events: 25
+    commit-interval-seconds: 10
